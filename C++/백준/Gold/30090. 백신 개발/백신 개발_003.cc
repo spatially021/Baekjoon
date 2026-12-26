@@ -1,0 +1,90 @@
+#include <bits/stdc++.h>
+
+using namespace std;
+
+vector<string> str;
+int N;
+bool visited[9] = {};
+
+int result = 2100000000;
+
+void solve(string base, int depth) {
+
+    if(base.length() >= result) {
+        return;
+    }
+
+    if(depth == N) {
+        result = std::min(static_cast<int>(base.length()), result);
+        return;
+    }
+
+    for(int i = 0; i < N; ++i) {
+        if(!visited[i]) {
+            visited[i] = true;
+
+            string s = str[i];
+            int len = s.length();
+            int bLen = base.length();
+            bool flag = false;
+            for(int j = min(len, bLen); j >= 0; --j) {
+                {
+                    string b = base;
+                    string s1 = s.substr(0, j);
+                    string s2 = b.substr(b.length() - j, j);
+                    if(s1 == s2) {
+                        string add = "";
+                        for(int k = j; k < len; ++k) {
+                            add += s[k];
+                        }
+                        b += add;
+                        solve(b, depth + 1);
+                        flag = true;
+                    }
+                }
+                {
+                    string b = base;
+                    string s1 = s.substr(len - j, j);
+                    string s2 = b.substr(0, j);
+                    if(s1 == s2) {
+                        string add = "";
+                        for(int k = 0; k < len - j; ++k) {
+                            add += s[k];
+                        }
+                        b = add + b;
+                        solve(b, depth + 1);
+                        flag = true;
+                    }
+                }
+                if(flag) {
+                    break;
+                }
+            }
+            visited[i] = false;
+        }
+    }
+}
+
+int main(void) {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    cout.tie(NULL);
+
+    cin >> N;
+
+    for(int i = 0; i < N; ++i) {
+        string s;
+        cin >> s;
+        str.push_back(s);
+    }
+
+    for(int i = 0; i < N; ++i) {
+        visited[i] = true;
+        solve(str[i], 1);
+        visited[i] = false;
+    }
+
+    cout << result;
+
+    return 0;
+}
