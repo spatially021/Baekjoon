@@ -1,0 +1,18 @@
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+
+        Scanner scan = new Scanner(System.in);
+        StringBuilder sb=new StringBuilder();
+
+        int cnt=scan.nextInt();
+
+        for(int i=0;i<cnt;i++){
+            sb.append(scan.next().toLowerCase()).append("\n");
+        }
+
+        System.out.println(sb);
+
+    }
+}
